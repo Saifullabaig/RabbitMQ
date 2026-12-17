@@ -5,43 +5,34 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>2.2.2.RELEASE</version>
+		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>dev.saifullabaig</groupId>
 	<artifactId>rabbitmqDemo</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>rabbitmqDemo</name>
-	<description>Demo project for Spring Boot</description>
+	<description>Publishes a JSON message to a RabbitMQ topic exchange</description>
 
 	<properties>
-		<java.version>1.8</java.version>
+		<java.version>21</java.version>
 	</properties>
 
 	<dependencies>
+		<!-- Spring AMQP / RabbitMQ (AMQP 0-9-1) with Boot auto-configuration of spring.rabbitmq.* -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-amqp</artifactId>
+			<artifactId>spring-boot-starter-rabbitmq</artifactId>
 		</dependency>
+		<!-- JSON (de)serialisation of message payloads instead of Java serialisation -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-web</artifactId>
+			<artifactId>spring-boot-starter-jackson</artifactId>
 		</dependency>
 
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-test</artifactId>
-			<scope>test</scope>
-			<exclusions>
-				<exclusion>
-					<groupId>org.junit.vintage</groupId>
-					<artifactId>junit-vintage-engine</artifactId>
-				</exclusion>
-			</exclusions>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.amqp</groupId>
-			<artifactId>spring-rabbit-test</artifactId>
+			<artifactId>spring-boot-starter-rabbitmq-test</artifactId>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>

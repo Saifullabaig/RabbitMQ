@@ -1,32 +1,11 @@
 package dev.saifullabaig.rabbitmqdemo;
 
-import java.io.Serializable;
-
-public class SimpleMessage implements Serializable{
-	
-	private String name;
-	private String description;
-	public String getName() {
-		return name;
-	}
-	public void setName(String name) {
-		this.name = name;
-	}
-	public String getDescription() {
-		return description;
-	}
-	public void setDescription(String description) {
-		this.description = description;
-	}
-	public SimpleMessage() {
-		super();
-		// TODO Auto-generated constructor stub
-	}
-	@Override
-	public String toString() {
-		return "SimpleMessage [name=" + name + ", description=" + description + "]";
-	}
-	
-	
-	
+/**
+ * Message payload sent as JSON. No longer {@code Serializable}: the wire format is JSON,
+ * not Java serialisation.
+ *
+ * @param name        short title of the message
+ * @param description free-text body
+ */
+public record SimpleMessage(String name, String description) {
 }
