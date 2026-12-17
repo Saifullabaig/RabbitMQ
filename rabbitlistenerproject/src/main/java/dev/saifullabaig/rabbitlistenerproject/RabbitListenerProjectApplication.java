@@ -1,13 +1,13 @@
-package com.itc.rabbitlistnerproject;
+package dev.saifullabaig.rabbitlistenerproject;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class RabbitlistnerprojectApplication {
+public class RabbitListenerProjectApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(RabbitlistnerprojectApplication.class, args);
+		SpringApplication.run(RabbitListenerProjectApplication.class, args);
 	}
 
 }

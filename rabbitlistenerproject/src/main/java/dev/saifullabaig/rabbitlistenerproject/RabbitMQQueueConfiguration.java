@@ -1,4 +1,4 @@
-package com.itc.rabbitlistnerproject;
+package dev.saifullabaig.rabbitlistenerproject;
 
 import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.core.QueueBuilder;

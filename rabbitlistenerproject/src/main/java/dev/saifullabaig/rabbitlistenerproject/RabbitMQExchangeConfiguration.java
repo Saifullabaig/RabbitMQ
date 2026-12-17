@@ -1,4 +1,4 @@
-package com.itc.rabbitlistnerproject;
+package dev.saifullabaig.rabbitlistenerproject;
 
 import org.springframework.amqp.core.Exchange;
 import org.springframework.amqp.core.ExchangeBuilder;

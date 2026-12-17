@@ -1,4 +1,4 @@
-package com.itc.rabbitmqDemo;
+package dev.saifullabaig.rabbitmqdemo;
 
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;

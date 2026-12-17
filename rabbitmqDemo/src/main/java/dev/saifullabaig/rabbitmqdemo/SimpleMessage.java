@@ -1,4 +1,4 @@
-package com.itc.rabbitmqDemo;
+package dev.saifullabaig.rabbitmqdemo;
 
 import java.io.Serializable;
 

@@ -1,4 +1,4 @@
-package com.itc.rabbitlistnerproject;
+package dev.saifullabaig.rabbitlistenerproject;
 
 import org.springframework.amqp.core.Binding;
 import org.springframework.amqp.core.BindingBuilder;
@@ -49,11 +49,11 @@ public class RabbitMQConfig {
 	}
 	
 	@Bean
-	MessageListenerContainer messageListnerContainer() {
+	MessageListenerContainer messageListenerContainer() {
 		SimpleMessageListenerContainer simpleMessageListenerContainer = new SimpleMessageListenerContainer();
 		simpleMessageListenerContainer.setConnectionFactory(connectionFactory());
 		simpleMessageListenerContainer.setQueues(myQueue());
-		simpleMessageListenerContainer.setMessageListener(new RabbitMQMessageListner());
+		simpleMessageListenerContainer.setMessageListener(new RabbitMQMessageListener());
 		return simpleMessageListenerContainer;
 		
 		

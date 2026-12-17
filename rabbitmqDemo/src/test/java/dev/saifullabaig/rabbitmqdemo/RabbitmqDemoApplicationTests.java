@@ -1,10 +1,10 @@
-package com.itc.rabbitlistnerproject;
+package dev.saifullabaig.rabbitmqdemo;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class RabbitlistnerprojectApplicationTests {
+class RabbitmqDemoApplicationTests {
 
 	@Test
 	void contextLoads() {

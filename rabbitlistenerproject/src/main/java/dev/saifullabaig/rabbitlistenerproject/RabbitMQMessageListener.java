@@ -1,9 +1,9 @@
-package com.itc.rabbitlistnerproject;
+package dev.saifullabaig.rabbitlistenerproject;
 
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageListener;
 
-public class RabbitMQMessageListner implements MessageListener{
+public class RabbitMQMessageListener implements MessageListener{
 
 	@Override
 	public void onMessage(Message message) {
