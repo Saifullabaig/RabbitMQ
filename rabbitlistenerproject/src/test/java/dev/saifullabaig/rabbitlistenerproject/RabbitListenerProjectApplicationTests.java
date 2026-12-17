@@ -1,13 +1,37 @@
 package dev.saifullabaig.rabbitlistenerproject;
 
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
+import static org.assertj.core.api.Assertions.assertThat;
 
+import org.junit.jupiter.api.Test;
+import org.springframework.amqp.core.Binding;
+import org.springframework.amqp.rabbit.listener.RabbitListenerEndpointRegistry;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+
+/**
+ * Loads the context with listener auto-startup disabled, so no broker is needed.
+ */
 @SpringBootTest
+@ActiveProfiles("test")
 class RabbitListenerProjectApplicationTests {
 
+	@Autowired
+	private RabbitListenerEndpointRegistry registry;
+
+	@Autowired
+	private Binding binding;
+
 	@Test
-	void contextLoads() {
+	void listenerIsRegisteredButNotStarted() {
+		assertThat(registry.getListenerContainers()).hasSize(1);
+		assertThat(registry.getListenerContainers()).allSatisfy(c -> assertThat(c.isRunning()).isFalse());
 	}
 
+	@Test
+	void queueIsBoundToTopicExchange() {
+		assertThat(binding.getDestination()).isEqualTo("MyQueue");
+		assertThat(binding.getExchange()).isEqualTo("MyTopicExchange");
+		assertThat(binding.getRoutingKey()).isEqualTo("topic");
+	}
 }
