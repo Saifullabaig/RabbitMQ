@@ -1,0 +1,26 @@
+# Local RabbitMQ broker for rabbitmqDemo (producer) and rabbitlistenerproject (consumer).
+# Usage: cp .env.example .env && edit .env && docker compose up -d
+# Credentials come from .env; the ":?" form makes compose refuse to start if one is unset.
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: rabbitmq-demo
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME:?set RABBITMQ_USERNAME in .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?set RABBITMQ_PASSWORD in .env}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VHOST:-/}
+    ports:
+      # Bound to loopback only so the broker and its admin UI are not reachable from the network.
+      - "127.0.0.1:${RABBITMQ_PORT:-5672}:5672"
+      - "127.0.0.1:${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  rabbitmq-data:
