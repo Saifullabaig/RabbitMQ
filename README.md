@@ -1,12 +1,10 @@
 # RabbitMQ
 
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg"><img src=".github/assets/banner-light.svg" width="100%" alt="MessagePublisher sends a message with routing key topic to MyTopicExchange, which routes it to MyQueue, where a @RabbitListener receives it."></picture>
+
 A producer and a consumer, two small Spring Boot apps, passing a JSON message through a RabbitMQ topic exchange.
 
-![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2-6DB33F?logo=springboot)
-![Spring AMQP](https://img.shields.io/badge/Spring_AMQP-4.2-6DB33F?logo=spring)
-![RabbitMQ](https://img.shields.io/badge/RabbitMQ-4-FF6600?logo=rabbitmq&logoColor=white)
-![Status](https://img.shields.io/badge/status-learning_project-blue)
+Java 21 · Spring Boot 4.2 · Spring AMQP 4.2 · RabbitMQ 4 · learning project
 
 I built this to learn the basics of messaging with Spring AMQP: how a message gets from a `RabbitTemplate` to a `@RabbitListener`, and what exchanges, queues and bindings actually are on the broker. It's a hands-on learning project with one concept per module. I recently moved both apps to Spring Boot 4.2 and Java 21, switched the payloads from Java serialisation to JSON, and took the broker credentials out of the code.
 
