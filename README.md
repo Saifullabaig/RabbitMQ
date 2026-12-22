@@ -151,3 +151,7 @@ RabbitMQ/
 
 - The producer sends one hard-coded message per start. There's no endpoint or loop for sending more.
 - There's no retry or dead-letter queue, so a message the consumer can't convert is simply rejected.
+
+## License
+
+[MIT](LICENSE)
