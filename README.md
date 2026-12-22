@@ -125,6 +125,8 @@ Both apps and the Compose file read the same names. See [`.env.example`](.env.ex
 
 The tests need no broker: listener containers don't auto-start, the publisher is switched off and connections are lazy.
 
+The producer and consumer are separate builds, so a test on each side pins the same message (JSON body and `__TypeId__` header). The producer's test checks that it writes that message, and the consumer's test passes it through the real listener wiring. That covers the message format. Delivery through a running broker is not tested.
+
 ```bash
 for m in rabbitmqDemo rabbitlistenerproject; do (cd "$m" && mvn -q verify); done
 ```
