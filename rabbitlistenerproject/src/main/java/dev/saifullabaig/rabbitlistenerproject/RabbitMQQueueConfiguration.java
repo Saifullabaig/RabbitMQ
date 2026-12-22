@@ -11,10 +11,15 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitMQQueueConfiguration {
 
-	/** Non-durable: the queue disappears when the broker restarts. */
+	/**
+	 * Non-durable: the queue definition does not survive a broker restart. It is also exclusive,
+	 * because RabbitMQ 4.3 and later refuse non-durable queues that are not.
+	 */
 	@Bean
 	Queue exampleQueue() {
-		return new Queue("ExampleQueue", false);
+		return QueueBuilder.nonDurable("ExampleQueue")
+				.exclusive()
+				.build();
 	}
 
 	/**

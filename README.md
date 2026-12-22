@@ -1,12 +1,10 @@
 # RabbitMQ
 
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg"><img src=".github/assets/banner-light.svg" width="100%" alt="MessagePublisher sends a message with routing key topic to MyTopicExchange, which routes it to MyQueue, where a @RabbitListener receives it."></picture>
+
 A producer and a consumer, two small Spring Boot apps, passing a JSON message through a RabbitMQ topic exchange.
 
-![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2-6DB33F?logo=springboot)
-![Spring AMQP](https://img.shields.io/badge/Spring_AMQP-4.2-6DB33F?logo=spring)
-![RabbitMQ](https://img.shields.io/badge/RabbitMQ-4-FF6600?logo=rabbitmq&logoColor=white)
-![Status](https://img.shields.io/badge/status-learning_project-blue)
+Java 21 · Spring Boot 4.2 · Spring AMQP 4.2 · RabbitMQ 4 · learning project
 
 I built this to learn the basics of messaging with Spring AMQP: how a message gets from a `RabbitTemplate` to a `@RabbitListener`, and what exchanges, queues and bindings actually are on the broker. It's a hands-on learning project with one concept per module. I recently moved both apps to Spring Boot 4.2 and Java 21, switched the payloads from Java serialisation to JSON, and took the broker credentials out of the code.
 
@@ -42,7 +40,7 @@ None of these are used for routing. They're there so you can open the management
 | `TopicExchange` | topic exchange | autoDelete, durable, internal |
 | `FanoutTestExchange` | fanout exchange | autoDelete, not durable, internal |
 | `HeadersTestExchange` | headers exchange | internal, durable, ignoreDeclarationExceptions |
-| `ExampleQueue` | queue | not durable |
+| `ExampleQueue` | queue | not durable, exclusive |
 | `Example2ndQueue` | queue | durable, autoDelete, exclusive |
 
 </details>
@@ -125,6 +123,8 @@ Both apps and the Compose file read the same names. See [`.env.example`](.env.ex
 
 The tests need no broker: listener containers don't auto-start, the publisher is switched off and connections are lazy.
 
+The producer and consumer are separate builds, so a test on each side pins the same message (JSON body and `__TypeId__` header). The producer's test checks that it writes that message, and the consumer's test passes it through the real listener wiring. That covers the message format. Delivery through a running broker is not tested.
+
 ```bash
 for m in rabbitmqDemo rabbitlistenerproject; do (cd "$m" && mvn -q verify); done
 ```
@@ -149,3 +149,7 @@ RabbitMQ/
 
 - The producer sends one hard-coded message per start. There's no endpoint or loop for sending more.
 - There's no retry or dead-letter queue, so a message the consumer can't convert is simply rejected.
+
+## License
+
+[MIT](LICENSE)
