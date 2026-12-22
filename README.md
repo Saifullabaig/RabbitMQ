@@ -42,7 +42,7 @@ None of these are used for routing. They're there so you can open the management
 | `TopicExchange` | topic exchange | autoDelete, durable, internal |
 | `FanoutTestExchange` | fanout exchange | autoDelete, not durable, internal |
 | `HeadersTestExchange` | headers exchange | internal, durable, ignoreDeclarationExceptions |
-| `ExampleQueue` | queue | not durable |
+| `ExampleQueue` | queue | not durable, exclusive |
 | `Example2ndQueue` | queue | durable, autoDelete, exclusive |
 
 </details>
